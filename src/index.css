@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f0f7ff;
+  --color-brand-100: #e0effe;
+  --color-brand-200: #bae2fd;
+  --color-brand-300: #7dd0fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
+  --color-brand-950: #082f49;
+
+  --color-safegreen-50: #f0fdf4;
+  --color-safegreen-100: #dcfce7;
+  --color-safegreen-500: #22c55e;
+  --color-safegreen-600: #16a34a;
+
+  --color-alertred-50: #fef2f2;
+  --color-alertred-100: #fee2e2;
+  --color-alertred-500: #ef4444;
+  --color-alertred-600: #dc2626;
+
+  --font-sans: 'Outfit', 'Inter', 'system-ui', 'sans-serif';
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-slow: bounce 2s infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased font-sans select-none overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(210, 100%, 12%, 0.4) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(180, 100%, 8%, 0.3) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, hsla(220, 100%, 5%, 1) 0px, transparent 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 shadow-2xl shadow-black/20;
+}
+
+.glass-panel-hover {
+  @apply transition-all duration-300 hover:bg-slate-900/80 hover:border-slate-700/80 hover:shadow-brand-500/10 hover:shadow-xl;
+}
+
+.glass-input {
+  @apply bg-slate-950/60 border border-slate-800 text-slate-100 placeholder-slate-500 rounded-2xl px-4 py-3.5 outline-none transition-all duration-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:bg-slate-950/90;
+}
+
+/* Custom Dials & Glows */
+.glow-green {
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.25);
+}
+
+.glow-red {
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.35);
+}
+
+.glow-brand {
+  box-shadow: 0 0 25px rgba(14, 165, 233, 0.25);
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+.pulse-glow-green {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.3) 0%, transparent 70%);
+}
+
+.pulse-glow-red {
+  animation: pulseGlow 1.5s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.4) 0%, transparent 70%);
+}
+
+.pulse-glow-brand {
+  animation: pulseGlow 3s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, transparent 70%);
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1), transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
